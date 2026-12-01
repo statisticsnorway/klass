@@ -1,4 +1,4 @@
-FROM gcr.io/distroless/java21-debian13@sha256:058980963076363047293bffad7aab3c5af8162d1957c42851b3205bd9bae34e
+FROM gcr.io/distroless/java21-debian13@sha256:e5ddc8b22604bf842e43e0e3cc6694da4c3440714749121f024e2ee1d1808539
 WORKDIR /app
 COPY target/*.war app.war
 USER nonroot
