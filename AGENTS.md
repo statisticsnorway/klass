@@ -1,5 +1,15 @@
 # AGENTS.md – Klass Codebase Guide
 
+## Shared Metadata Guidance
+
+Resolve Home from `METADATA_SYSTEM_HOME` when explicitly set; otherwise use an existing Home checkout explicitly selected by the harness. Resolve documents relative to Home, not a guessed parent directory. Read Home's `AGENTS.md`, then the applicable Home-relative guide: `docs/adr-format.md` for ADR work, `docs/repositories.md` for lifecycle or shared-guidance resolution, `docs/standards/gaps.md` for standards planning, and `docs/skills.md` for optional agent capabilities.
+
+If Home is absent, clone https://github.com/statisticsnorway/metadata-system.git under an explicitly configured `METADATA_REPOS_ROOT` and select it as Home. If neither Home nor a clone root is configured, report unresolved Home before dependent work. Report any missing required guide and activate the Home revision containing it before dependent work; a fresh clone cannot retrieve unpushed guidance.
+
+For ADR work, use Home's local guide first and retain the [canonical ADR format](https://github.com/statisticsnorway/metadata-system/blob/main/docs/adr-format.md). ADR ownership, locations and numbering stay local.
+
+Klass is stable legacy Java. The Java/module, domain, security and organizational guidance in this repository remains authoritative; resolve conflicts explicitly. Shared guidance does not authorize modernization or replace local rules.
+
 ## Architecture Overview
 
 Klass is Statistics Norway's classification/code-list system. It is a multi-module Maven project with these modules:
