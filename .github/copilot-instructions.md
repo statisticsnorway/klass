@@ -1,5 +1,7 @@
 # GitHub Copilot Instructions – Klass
 
+Read the repository-local [AGENTS.md](../AGENTS.md) for shared Metadata guidance routing; the Klass-specific guidance below remains in force.
+
 ## Project Context
 Klass is Statistics Norway's classification/code-list system. Multi-module Maven project (Java 21), except `klass-forvaltning` which uses **Java 8** and must be built separately via `make build-klass-forvaltning`. See `AGENTS.md` for full architecture overview.
 
