@@ -1,5 +1,5 @@
 # eclipse-temurin:8-jre
-FROM eclipse-temurin@sha256:1fc1cdba9c1e68173bc553b95438206b0b995f9f763cfc77feb45b27f5774d9b
+FROM eclipse-temurin@sha256:ce2ef9d2d67a68de5e196d4de9d743327c44a10b57fe02ec39f572c652cacfd3
 WORKDIR /app
 COPY target/*.war app.war
 RUN groupadd --system --gid 65532 nonroot \
