@@ -24,7 +24,6 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       image: ${{ steps.docker-build-push.outputs.image }}
-      telemetry: ${{ steps.docker-build-push.outputs.telemetry }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -41,7 +40,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Build and push
-        uses: nais/docker-build-push@d3a1f7e259ecc381a50435e1d4add9059429ebd7 # v0
+        uses: nais/docker-build-push@3e42fae6ac1ea2bd479af6e343f711cc0a47f6ef # v1.0.1
         id: docker-build-push
         with:
           team: dapla-metadata
@@ -61,11 +60,21 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: nais/deploy/actions/deploy@b1a9a40dae937091497f8f29c5ea5334cc1c0643 # v3
+      - name: Set up NAIS CLI
+        uses: nais/setup@cc4e4226c3c8e819ded324ecd8608fd905347428 # v1.0.4
+        with:
+          team: dapla-metadata
+
+      - name: Deploy Forvaltning dev instance
+        shell: bash
         env:
-          CLUSTER: test
-          RESOURCE: .nais/test/klass-forvaltning-dev.yaml
-          DEPLOY_SERVER: deploy.ssb.cloud.nais.io:443
-          WORKLOAD_IMAGE: ${{ needs.docker-build.outputs.image }}
-          TELEMETRY: ${{ needs.docker-build.outputs.telemetry }}
-          VAR: time-to-live=${{ github.event.inputs.ttl }}
+          TTL: ${{ inputs.ttl }}
+          IMAGE: ${{ needs.docker-build.outputs.image }}
+        run: |
+          : "${IMAGE:?Build did not produce an image}"
+                 
+          nais apply .nais/test/klass-forvaltning-dev.yaml \
+            --environment test \
+            --set "spec.ttl=$TTL" \
+            --set "spec.image=$IMAGE" \
+            --dry-run
