@@ -44,6 +44,7 @@ spec:
     - secret: google-sql-klass
   filesFrom:
     - mountPath: /var/run/secrets/nais.io/sqlcertificate
+      mode: 416
       secret: sqeletor-klass-827ec8ec
   accessPolicy:
     outbound:
