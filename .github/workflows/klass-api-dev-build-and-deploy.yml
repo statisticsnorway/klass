@@ -89,4 +89,4 @@ jobs:
             --set "spec.ttl=$TTL" \
             --set "spec.ingresses[0]=https://klass-dev-$APP.intern.test.ssb.no/api/klass" \
             --set "spec.image=$IMAGE" \
-            --dry-run
+            --wait

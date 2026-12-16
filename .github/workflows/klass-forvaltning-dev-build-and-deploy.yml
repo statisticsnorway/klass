@@ -77,4 +77,4 @@ jobs:
             --environment test \
             --set "spec.ttl=$TTL" \
             --set "spec.image=$IMAGE" \
-            --dry-run
+            --wait
