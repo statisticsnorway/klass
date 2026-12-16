@@ -70,6 +70,10 @@ updates:
       interval: monthly
     cooldown:
       default-days: 7
+    ignore:
+      - dependency-name: "eclipse-temurin"
+        update-types:
+          - "version-update:semver-major"
   - package-ecosystem: docker
     directory: "/klass-index-job"
     schedule:
