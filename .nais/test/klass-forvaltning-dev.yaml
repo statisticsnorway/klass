@@ -10,7 +10,7 @@ metadata:
     nginx.ingress.kubernetes.io/proxy-body-size: "8m"
 spec:
   port: 8081
-  ttl: "{{ time-to-live }}"
+  ttl: "1h"
   ingresses:
     - https://klass-dev.intern.test.ssb.no/klass/admin
   accessPolicy:
@@ -44,7 +44,7 @@ spec:
     - name: KLASS_SECURITY_OAUTH2_JWT_ISSUER
       value: https://auth.test.ssb.no/realms/ssb
     - name: KLASS_ENV_SERVER
-      value: klass.intern.test.ssb.no
+      value: klass-dev.intern.test.ssb.no
     - name: KLASS_ENV_CLIENT_KLASS_MAIL_URL
       value: http://klass-mail
     - name: JAVA_TOOL_OPTIONS

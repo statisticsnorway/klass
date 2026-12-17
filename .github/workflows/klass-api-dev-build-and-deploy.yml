@@ -27,9 +27,6 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       image: ${{ steps.docker-build-push.outputs.image }}
-      telemetry: ${{ steps.docker-build-push.outputs.telemetry }}
-      test-config-changed: ${{ steps.test-config-changed.outputs.changed != 'non-inputs' }}
-      only-config-changed: ${{ steps.changed-files.outputs.changed == 'only-inputs'}}
 
     steps:
       - name: Checkout
@@ -42,28 +39,13 @@ jobs:
           java-version: '21'
           cache: 'maven'
 
-      - name: Check what changed
-        id: changed-files
-        uses: "nais/what-changed@e253615426610a2e873ada19749ca58896f3679f"
-        with:
-          files: .nais/**/klass-api-dev.yaml
-          main-branch-name: 'main'
-      - name: Check for test config changes
-        id: test-config-changed
-        uses: "nais/what-changed@e253615426610a2e873ada19749ca58896f3679f"
-        with:
-          files: .nais/test/klass-api-dev.yaml
-          main-branch-name: 'main'
-
       - name: Build with Maven
-        if: steps.changed-files.outputs.changed != 'only-inputs'
         run: mvn --batch-mode --update-snapshots install
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build and push
-        if: steps.changed-files.outputs.changed != 'only-inputs'
-        uses: nais/docker-build-push@d3a1f7e259ecc381a50435e1d4add9059429ebd7 # v0
+        uses: nais/docker-build-push@3e42fae6ac1ea2bd479af6e343f711cc0a47f6ef # v1.0.1
         id: docker-build-push
         with:
           team: dapla-metadata
@@ -83,11 +65,28 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: nais/deploy/actions/deploy@b1a9a40dae937091497f8f29c5ea5334cc1c0643 # v3
+      - name: Set up NAIS CLI
+        uses: nais/setup@cc4e4226c3c8e819ded324ecd8608fd905347428 # v1.0.4
+        with:
+          team: dapla-metadata
+
+      - name: Deploy API dev instance
+        shell: bash
         env:
-          CLUSTER: test
-          RESOURCE: .nais/test/klass-api-dev.yaml
-          DEPLOY_SERVER: deploy.ssb.cloud.nais.io:443
-          WORKLOAD_IMAGE: ${{ needs.docker-build.outputs.image }}
-          VAR: app-name=${{ github.event.inputs.app }},time-to-live=${{ github.event.inputs.ttl }}
-          TELEMETRY: ${{ needs.docker-build.outputs.telemetry }}
+          APP: ${{ inputs.app }}
+          TTL: ${{ inputs.ttl }}
+          IMAGE: ${{ needs.docker-build.outputs.image }}
+        run: |
+          if [[ ! "$APP" =~ ^[a-z0-9]([a-z0-9-]{0,51}[a-z0-9])?$ ]]; then
+            echo "Use 1–53 lowercase letters, digits or hyphens, starting and ending with a letter or digit."
+            exit 1
+          fi
+          : "${IMAGE:?Build did not produce an image}"
+
+          nais apply .nais/test/klass-api-dev.yaml \
+            --environment test \
+            --set "metadata.name=klass-dev-$APP" \
+            --set "spec.ttl=$TTL" \
+            --set "spec.ingresses[0]=https://klass-dev-$APP.intern.test.ssb.no/api/klass" \
+            --set "spec.image=$IMAGE" \
+            --wait
