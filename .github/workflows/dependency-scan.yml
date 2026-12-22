@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - chore/add-grype-scanning
   schedule:
     - cron: "0 0 * * *" # Runs every day at midnight
   workflow_dispatch:
