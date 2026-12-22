@@ -1,0 +1,47 @@
+name: Dependency scan
+
+on:
+  push:
+    branches:
+      - main
+      - chore/add-grype-scanning
+  schedule:
+    - cron: "0 0 * * *" # Runs every day at midnight
+  workflow_dispatch:
+
+jobs:
+  klass-api-container-scan:
+    uses: statisticsnorway/metadata-system/.github/workflows/dependency-scan.yaml@v1
+    permissions:
+      contents: read
+      packages: read
+      actions: read
+      security-events: write
+    with:
+      docker-context: klass-api
+      dockerfile: klass-api/Dockerfile
+      image: klass-api:latest
+
+  klass-mail-container-scan:
+    uses: statisticsnorway/metadata-system/.github/workflows/dependency-scan.yaml@v1
+    permissions:
+      contents: read
+      packages: read
+      actions: read
+      security-events: write
+    with:
+      docker-context: klass-mail
+      dockerfile: klass-mail/Dockerfile
+      image: klass-mail:latest
+
+  klass-index-job-container-scan:
+    uses: statisticsnorway/metadata-system/.github/workflows/dependency-scan.yaml@v1
+    permissions:
+      contents: read
+      packages: read
+      actions: read
+      security-events: write
+    with:
+      docker-context: klass-index-job
+      dockerfile: klass-index-job/Dockerfile
+      image: klass-index-job:latest
