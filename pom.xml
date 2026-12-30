@@ -40,7 +40,7 @@
         <sonar.projectKey>klass</sonar.projectKey>
         <sonar.projectName>klass</sonar.projectName>
 
-        <asciidoctor-version>3.2.0</asciidoctor-version>
+        <asciidoctor-version>3.3.0</asciidoctor-version>
         <commons-io-version>2.22.0</commons-io-version>
         <commons-lang3-version>3.22.0</commons-lang3-version>
         <guava-version>33.8.0-jre</guava-version>
